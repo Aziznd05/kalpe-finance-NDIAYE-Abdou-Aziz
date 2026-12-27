@@ -3,13 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
-data/transactions_train.csv
-data/transactions_test.csv
-data/corrections_utilisateurs.csv
-data/budgets.csv
-data/utilisateurs.csv
-data/calendrier_evenements.csv
-data/kalpe_datasets.zip
-data/exports_bruts/
+data/
 ml/artifacts/*.joblib
 *.parquet
