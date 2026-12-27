@@ -1,0 +1,28 @@
+{
+  "missing": {
+    "transaction_id": 0,
+    "user_id": 0,
+    "date_heure": 0,
+    "source": 0,
+    "type_operation": 0,
+    "libelle": 2116,
+    "montant_fcfa": 0,
+    "sens": 0,
+    "categorie": 8459
+  },
+  "dups_id": 4193,
+  "dups_full": 4193,
+  "amount_nan": 0,
+  "amount_le0": 1696,
+  "amount_gt1m": 119,
+  "amount_gt5m": 22,
+  "amount_gt20x_median_cat": 663,
+  "date_nat": 12688,
+  "date_out_of_range": 0,
+  "unknown_categories": 8459,
+  "retrait_credit": 0,
+  "revenu_debit": 0,
+  "depense_credit": 360,
+  "empty_libelle": 0,
+  "train_users": 520
+}

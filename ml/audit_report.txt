@@ -1,0 +1,130 @@
+Lignes totales : 423,495
+Colonnes : ['transaction_id', 'user_id', 'date_heure', 'source', 'type_operation', 'libelle', 'montant_fcfa', 'sens', 'categorie']
+
+=== VALEURS MANQUANTES ===
+transaction_id       0
+user_id              0
+date_heure           0
+source               0
+type_operation       0
+libelle           2116
+montant_fcfa         0
+sens                 0
+categorie         8459
+
+=== DOUBLONS ===
+transaction_id dupliqués : 4,193
+Doublons stricts (hors id) : 4,193
+
+=== MONTANTS ===
+NaN montants : 0 | <= 0 : 1,696
+> 1 000 000 : 119 | > 5 000 000 : 22
+Quantiles : {0.001: -12600.0, 0.01: 400.0, 0.5: 5800.0, 0.99: 321000.0, 0.999: 608000.0, 0.9999: 2682530.0}
+Montants > 20x médiane de leur catégorie : 663
+
+=== DATES ===
+Dates NaT : 12,688
+min = 2024-07-01 06:01:35 | max = 2026-06-30 23:55:50
+Hors plage [2024-07-01, 2026-06-30] : 0
+
+=== CATEGORIES ===
+categorie
+ALIM       81557
+TRANSP     68380
+TELECOM    49573
+RESTO      48611
+FAMILLE    29986
+FACTURE    25329
+REVENU     23110
+LOISIR     16919
+RETRAIT    15904
+HABILL     14478
+EPARGNE    10790
+FRAIS       8900
+SANTE       8785
+NaN         8459
+LOGEM       7805
+EDUC        4909
+Catégories inconnues : 8,459
+
+=== SENS ===
+sens
+debit     399573
+credit     23922
+
+=== SOURCES ===
+source
+Wave            195115
+Orange Money    145814
+Banque           42380
+Espèces          23252
+WAVE              8165
+OM                6041
+banque            1769
+especes            959
+
+=== TYPES OPERATION ===
+type_operation
+paiement_marchand    203867
+transfert_envoye      90636
+achat_credit          50899
+paiement_facture      25637
+retrait               16484
+transfert_recu        15585
+frais                  8712
+virement_recu          8337
+virement_emis          3338
+
+=== COHERENCE SENS / TYPE / CATEGORIE ===
+retrait avec sens=credit : 0
+catégorie REVENU avec sens=debit : 0
+catégorie dépense avec sens=credit : 360
+
+=== LIBELLES ===
+Libellés vides : 0 | uniques : 145,471
+
+Utilisateurs train : 520
+
+Exemples montants > 1M :
+transaction_id user_id                           libelle  montant_fcfa categorie
+      T0005810   U0285        Ailmentation Sarr Almadies       1820000      ALIM
+      T0016968   U0252       TRANSFERT À SOKHNA S. DÉJE.       2100000     RESTO
+      T0020877   U0019                               NaN       7750000     LOGEM
+      T0040131   U0333          Paiement client Khady D.      13800000    REVENU
+      T0043976   U0372                  Reçu de Ndèye K.       4900000    REVENU
+      T0056632   U0253            Achat Fast Food Mermoz       1550000     RESTO
+      T0058051   U0505             SENELEC facture 72474       1010000   FACTURE
+      T0061303   U0310                   reçu de omar t.       6300000    REVENU
+      T0064542   U0437                   Envoi 7*0****86       1160000   FAMILLE
+      T0067953   U0321 Transfert a Coumba S. covoiturage       1460000       NaN
+      T0070816   U0136                     natt Ndeye S.       2900000      ALIM
+      T0072978   U0316         Paiement client Coumba L.       2750000    REVENU
+      T0074550   U0413          Depot Babacar F. facture      11400000    REVENU
+      T0080333   U0052       PAIEMENT MARCHAND Chez Pape       1280000      ALIM
+      T0086846   U0262              Paiement Sy Services       2550000     SANTE
+
+Exemples montants <= 0 :
+transaction_id user_id                  libelle  montant_fcfa categorie
+      T0000007   U0399         Cotisation carte         -2900     FRAIS
+      T0000213   U0425       ACHAT STATION YOFF         -2400    TRANSP
+      T0000321   U0203    SENELEC facture 81923         -7900   FACTURE
+      T0000672   U0497 paiement garage pikine 2         -1425    TRANSP
+      T0001013   U0459      WOYOFAL COMP. 97324         -8900   FACTURE
+      T0001353   U0113       supérette pikine 4         -5500      ALIM
+      T0001451   U0133              covoiturage         -2900    TRANSP
+      T0001611   U0509  achat cosmétiques fatou         -1250    HABILL
+      T0001857   U0082            FACTURE FIBRE         -3200   TELECOM
+      T0002416   U0430            facture fibre         -4400   TELECOM
+
+Exemples dates hors plage / NaT :
+transaction_id user_id       date_heure                                libelle
+      T0000086   U0281 01/07/2024 09:14 TRANSFERT A AMINATA D. EPARGNE JUILLET
+      T0000089   U0484 01/07/2024 09:18                    plan épargne projet
+      T0000091   U0382 01/07/2024 09:20           Grande Surface Teranga ermoz
+      T0000112   U0264 01/07/2024 09:51                     CB Café Guédiawaye
+      T0000137   U0274 01/07/2024 10:20                       Pass appels jour
+      T0000178   U0477 01/07/2024 11:05       Tran. à Serigne K. caisse femmes
+      T0000204   U0216 01/07/2024 11:31    Transfert a Ndeye T. caution appart
+      T0000213   U0425 01/07/2024 11:40                     ACHAT STATION YOFF
+      T0000258   U0019 01/07/2024 12:21                  SEN EAU facture 27784
+      T0000280   U0134 01/07/2024 12:44          transfert a lamine s. tontine
