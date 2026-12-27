@@ -1,0 +1,23 @@
+{
+  "f1_macro_baseline_rules": 0.7322,
+  "f1_macro_model_groupkfold": 0.9022,
+  "n_train_rows_used": 408858,
+  "n_test_rows": 64465,
+  "labels": [
+    "ALIM",
+    "EDUC",
+    "EPARGNE",
+    "FACTURE",
+    "FAMILLE",
+    "FRAIS",
+    "HABILL",
+    "LOGEM",
+    "LOISIR",
+    "RESTO",
+    "RETRAIT",
+    "REVENU",
+    "SANTE",
+    "TELECOM",
+    "TRANSP"
+  ]
+}

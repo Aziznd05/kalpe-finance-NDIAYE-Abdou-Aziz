@@ -1,0 +1,51 @@
+transaction_id,user_id,source,type_operation,sens,libelle,categorie,pred
+T0000015,U0380,Orange Money,transfert_envoye,debit,transfert a mamadou c.,LOGEM,FAMILLE
+T0000023,U0289,Wave,paiement_marchand,debit,ACHAT TOURE DISTRIBTION,TRANSP,EDUC
+T0000038,U0201,Wave,paiement_marchand,debit,CB Ets Cisse 2,ALIM,TRANSP
+T0000053,U0254,Orange Money,paiement_marchand,debit,Paie. Taxi Mendy,SANTE,TRANSP
+T0000062,U0223,Orange Money,paiement_marchand,debit,CB PAPE BUSINESS 3,SANTE,RESTO
+T0000067,U0373,Wave,paiement_marchand,debit,ACHAT CHEZ PAPE,ALIM,TRANSP
+T0000091,U0382,Orange Money,paiement_marchand,debit,Grande Surface Teranga ermoz,LOISIR,ALIM
+T0000103,U0478,Espèces,paiement_marchand,debit,Paiement Rokhaya Business 7,RESTO,LOISIR
+T0000105,U0102,Wave,transfert_envoye,debit,Envoi 77**.,TRANSP,FAMILLE
+T0000106,U0030,Wave,transfert_envoye,debit,Tran. a Astou S.,EPARGNE,LOGEM
+T0000109,U0392,Banque,paiement_marchand,debit,PAIEMENT MARCHAND Station Shop Baobab,RESTO,TRANSP
+T0000115,U0067,Wave,transfert_envoye,debit,Envoi 77*****38,ALIM,FAMILLE
+T0000125,U0458,Wave,paiement_marchand,debit,Paiement Station Shop Baobab,TRANSP,RESTO
+T0000130,U0128,Orange Money,transfert_envoye,debit,TRANSFERT A CHEIKH K.,EPARGNE,FAMILLE
+T0000134,U0371,Wave,transfert_envoye,debit,Envoi 78*****47,EPARGNE,FAMILLE
+T0000169,U0407,Wave,paiement_marchand,debit,PAIEMENT MARKETPLACE JAAY,HABILL,LOISIR
+T0000181,U0224,Wave,transfert_envoye,debit,ENVOI 78*****15,RESTO,FAMILLE
+T0000187,U0197,Orange Money,transfert_envoye,debit,Transfert à Fatou S.,FRAIS,FAMILLE
+T0000188,U0428,Wave,transfert_envoye,debit,Transfert a Aissatou S.,ALIM,FAMILLE
+T0000198,U0044,Wave,paiement_marchand,debit,paiement marchand station shop baobab,RESTO,TRANSP
+T0000210,U0422,Wave,transfert_envoye,debit,transert a coumba f.,TRANSP,FAMILLE
+T0000248,U0040,Wave,paiement_marchand,debit,PAIEMENT MARCHAND Ets Niang,ALIM,LOISIR
+T0000317,U0047,Wave,paiement_marchand,debit,Achat Billet bus Parcelles,FAMILLE,TRANSP
+T0000328,U0511,Wave,paiement_marchand,debit,PAIEMENT TAXI THIAM,ALIM,TRANSP
+T0000376,U0184,Wave,transfert_envoye,debit,Transfert à Coumba N.,ALIM,FAMILLE
+T0000389,U0360,Wave,transfert_envoye,debit,ENOVI 77*****68,TRANSP,FAMILLE
+T0000398,U0315,Orange Money,transfert_envoye,debit,Transfert a Cheikh B. caisse femmes,TRANSP,EPARGNE
+T0000407,U0175,Wave,paiement_marchand,debit,Achat Station Shop Baobab,RESTO,TRANSP
+T0000419,U0506,Wave,paiement_marchand,debit,GI Yoff Colobane,TRANSP,SANTE
+T0000424,U0056,Wave,paiement_marchand,debit,espace plateau mermoz,RESTO,LOISIR
+T0000427,U0004,Wave,paiement_marchand,debit,ESPACE OUAKAM,ALIM,TRANSP
+T0000428,U0268,Wave,transfert_envoye,debit,Envoi 76*****78,EPARGNE,FAMILLE
+T0000429,U0152,Banque,paiement_marchand,debit,ACHAT STATION SHOP BAOBAB,ALIM,TRANSP
+T0000433,U0155,Orange Money,transfert_envoye,debit,transfert a mariama d. syndic,FRAIS,LOGEM
+T0000437,U0342,Wave,paiement_marchand,debit,ACHAT KEUR OMAR 6,RESTO,ALIM
+T0000459,U0109,Orange Money,transfert_envoye,debit,transfert à omar m.,EPARGNE,FAMILLE
+T0000503,U0513,Orange Money,paiement_marchand,debit,PAIEMENT MARCHAND Touré et Frères 2,HABILL,ALIM
+T0000513,U0034,Orange Money,transfert_envoye,debit,Envoi 70*****39,EPARGNE,FAMILLE
+T0000539,U0237,Wave,paiement_marchand,debit,AchatC hez Modou 3,TELECOM,ALIM
+T0000548,U0309,Wave,paiement_marchand,debit,Ba Services,ALIM,SANTE
+T0000551,U0046,Wave,transfert_envoye,debit,TRANSFERT À AMINATA D.,EPARGNE,FAMILLE
+T0000561,U0031,Wave,paiement_marchand,debit,achat grande surface teranga,LOISIR,ALIM
+T0000567,U0306,Wave,transfert_envoye,debit,TRANSFERT A MARIAMA N.,TRANSP,EPARGNE
+T0000569,U0290,Wave,paiement_marchand,debit,GIE Colobane 5,TRANSP,ALIM
+T0000598,U0041,Wave,transfert_envoye,debit,Transfert à Coumba S.,LOGEM,FAMILLE
+T0000618,U0266,Espèces,paiement_marchand,debit,CHEIK BUSINESS,ALIM,LOISIR
+T0000656,U0071,Orange Money,transfert_envoye,debit,Transfert a Pape C.,ALIM,FAMILLE
+T0000661,U0085,Wave,transfert_envoye,debit,ENVOI 76*****70,TRANSP,FAMILLE
+T0000667,U0337,Wave,paiement_marchand,debit,Station Shop Baobab,ALIM,RESTO
+T0000670,U0001,Banque,paiement_marchand,debit,CB Espace Almadies 8,TRANSP,SANTE
