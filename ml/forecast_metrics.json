@@ -1,0 +1,18 @@
+{
+  "n_users": 520,
+  "n_categories": 12,
+  "n_rows": 6240,
+  "wape_backtest_by_method": {
+    "median3": 0.6117,
+    "mean3": 0.6211,
+    "ewma": 0.5993,
+    "blend": 0.591
+  },
+  "best_method": "blend",
+  "best_wape_backtest": 0.591,
+  "months_evaluated": [
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ]
+}
