@@ -23,10 +23,11 @@ T0000210,U0422,Wave,transfert_envoye,debit,transert a coumba f.,TRANSP,FAMILLE
 T0000248,U0040,Wave,paiement_marchand,debit,PAIEMENT MARCHAND Ets Niang,ALIM,LOISIR
 T0000317,U0047,Wave,paiement_marchand,debit,Achat Billet bus Parcelles,FAMILLE,TRANSP
 T0000328,U0511,Wave,paiement_marchand,debit,PAIEMENT TAXI THIAM,ALIM,TRANSP
+T0000338,U0390,Wave,paiement_marchand,debit,CB ESPACE OUAKAM 4,TRANSP,ALIM
+T0000339,U0269,Orange Money,paiement_marchand,debit,ets ka 8 médina,TRANSP,ALIM
 T0000376,U0184,Wave,transfert_envoye,debit,Transfert à Coumba N.,ALIM,FAMILLE
 T0000389,U0360,Wave,transfert_envoye,debit,ENOVI 77*****68,TRANSP,FAMILLE
 T0000398,U0315,Orange Money,transfert_envoye,debit,Transfert a Cheikh B. caisse femmes,TRANSP,EPARGNE
-T0000407,U0175,Wave,paiement_marchand,debit,Achat Station Shop Baobab,RESTO,TRANSP
 T0000419,U0506,Wave,paiement_marchand,debit,GI Yoff Colobane,TRANSP,SANTE
 T0000424,U0056,Wave,paiement_marchand,debit,espace plateau mermoz,RESTO,LOISIR
 T0000427,U0004,Wave,paiement_marchand,debit,ESPACE OUAKAM,ALIM,TRANSP
@@ -37,15 +38,14 @@ T0000437,U0342,Wave,paiement_marchand,debit,ACHAT KEUR OMAR 6,RESTO,ALIM
 T0000459,U0109,Orange Money,transfert_envoye,debit,transfert à omar m.,EPARGNE,FAMILLE
 T0000503,U0513,Orange Money,paiement_marchand,debit,PAIEMENT MARCHAND Touré et Frères 2,HABILL,ALIM
 T0000513,U0034,Orange Money,transfert_envoye,debit,Envoi 70*****39,EPARGNE,FAMILLE
-T0000539,U0237,Wave,paiement_marchand,debit,AchatC hez Modou 3,TELECOM,ALIM
+T0000539,U0237,Wave,paiement_marchand,debit,AchatC hez Modou 3,TELECOM,RESTO
 T0000548,U0309,Wave,paiement_marchand,debit,Ba Services,ALIM,SANTE
 T0000551,U0046,Wave,transfert_envoye,debit,TRANSFERT À AMINATA D.,EPARGNE,FAMILLE
 T0000561,U0031,Wave,paiement_marchand,debit,achat grande surface teranga,LOISIR,ALIM
+T0000564,U0233,Wave,paiement_marchand,debit,Achat Station Shop Baobab,TRANSP,RESTO
 T0000567,U0306,Wave,transfert_envoye,debit,TRANSFERT A MARIAMA N.,TRANSP,EPARGNE
 T0000569,U0290,Wave,paiement_marchand,debit,GIE Colobane 5,TRANSP,ALIM
 T0000598,U0041,Wave,transfert_envoye,debit,Transfert à Coumba S.,LOGEM,FAMILLE
 T0000618,U0266,Espèces,paiement_marchand,debit,CHEIK BUSINESS,ALIM,LOISIR
 T0000656,U0071,Orange Money,transfert_envoye,debit,Transfert a Pape C.,ALIM,FAMILLE
 T0000661,U0085,Wave,transfert_envoye,debit,ENVOI 76*****70,TRANSP,FAMILLE
-T0000667,U0337,Wave,paiement_marchand,debit,Station Shop Baobab,ALIM,RESTO
-T0000670,U0001,Banque,paiement_marchand,debit,CB Espace Almadies 8,TRANSP,SANTE

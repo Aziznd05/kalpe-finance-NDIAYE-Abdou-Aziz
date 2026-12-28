@@ -1,4 +1,4 @@
-﻿"""Entrainement categorisation optimise (baseline + modele appris) et categories_test.csv."""
+﻿"""Entrainement categorisation (baseline + modele appris) et categories_test.csv."""
 import json
 import re
 import unicodedata
@@ -6,7 +6,6 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from scipy import sparse
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
@@ -70,22 +69,20 @@ def main():
     f1_base = f1_score(y, y_base, average="macro")
     print("F1 macro baseline (regles):", round(f1_base, 4))
 
-    # Vectorisation unique (non supervisee, pas de fuite de labels)
-    print("Vectorisation TF-IDF unique en cours...")
+    print("Vectorisation TF-IDF...")
     features = FeatureUnion([
-        ("word", TfidfVectorizer(ngram_range=(1, 2), min_df=5, max_features=40000, sublinear_tf=True)),
-        ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=5, max_features=30000, sublinear_tf=True)),
+        ("word", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=80000, sublinear_tf=True)),
+        ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, max_features=80000, sublinear_tf=True)),
     ])
     X_sparse = features.fit_transform(X_text)
     print("Matrice TF-IDF:", X_sparse.shape, "nnz:", X_sparse.nnz)
 
-    # Validation croisee par utilisateur (3 folds, sequentiel)
     gkf = GroupKFold(n_splits=3)
     y_cv = pd.Series(index=train.index, dtype=object)
 
-    print("Validation GroupKFold (3 folds) en cours...")
+    print("Validation GroupKFold (3 folds)...")
     for fold, (tr_idx, va_idx) in enumerate(gkf.split(X_sparse, y, groups), start=1):
-        clf = LinearSVC(C=1.0, class_weight="balanced", random_state=42)
+        clf = LinearSVC(C=1.0, class_weight="balanced", random_state=42, max_iter=5000, tol=1e-3)
         clf.fit(X_sparse[tr_idx], y.iloc[tr_idx])
         y_cv.iloc[va_idx] = clf.predict(X_sparse[va_idx])
         print(f"Fold {fold}/3 termine")
@@ -115,10 +112,9 @@ def main():
     }
     (ML_DIR / "model_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
-    # Modele final calibre sur la matrice deja vectorisee
     print("Entrainement modele final calibre...")
     clf_final = CalibratedClassifierCV(
-        LinearSVC(C=1.0, class_weight="balanced", random_state=42),
+        LinearSVC(C=1.0, class_weight="balanced", random_state=42, max_iter=5000, tol=1e-3),
         cv=3,
         method="sigmoid",
     )
@@ -127,8 +123,7 @@ def main():
     final_pipeline = Pipeline([("features", features), ("clf", clf_final)])
     joblib.dump(final_pipeline, ART_DIR / "categorizer.joblib")
 
-    # Prediction test
-    print("Prediction sur transactions_test...")
+    print("Prediction test...")
     pred_test = clf_final.predict(features.transform(test["text"]))
     out = pd.DataFrame({
         "transaction_id": test["transaction_id"],
