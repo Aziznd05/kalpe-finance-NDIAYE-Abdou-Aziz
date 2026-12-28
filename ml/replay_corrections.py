@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 import unicodedata
+from collections import defaultdict, Counter
 from pathlib import Path
 import pandas as pd
 from rapidfuzz import fuzz
@@ -29,8 +30,9 @@ def main():
     corr = corr.sort_values(["date_correction_dt", "_orig_order"], kind="mergesort").reset_index(drop=True)
     corr["key"] = corr["libelle"].map(norm_key)
 
-    seen_pairs: dict[str, set[tuple[str, str]]] = {}
-    user_mem: dict[str, dict[str, str]] = {}
+    seen_pairs: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    user_mem: dict[str, dict[str, str]] = defaultdict(dict)
+    user_ci_pref: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
 
     proposals = {}
     scorable = 0
@@ -44,8 +46,8 @@ def main():
         cc = str(row["categorie_corrigee"]).strip()
         tid = str(row["transaction_id"]).strip()
 
-        pairs = seen_pairs.setdefault(uid, set())
-        mem = user_mem.setdefault(uid, {})
+        pairs = seen_pairs[uid]
+        mem = user_mem[uid]
         pair_known = (ci, cc) in pairs
 
         if not pair_known:
@@ -56,8 +58,7 @@ def main():
             if key in mem:
                 proposal = mem[key]
             else:
-                best_key = None
-                best_score = 0
+                best_key, best_score = None, 0
                 for k in mem.keys():
                     score = fuzz.token_set_ratio(key, k)
                     if score > best_score:
@@ -65,14 +66,17 @@ def main():
                         best_key = k
                 if best_key is not None and best_score >= 82:
                     proposal = mem[best_key]
+                elif user_ci_pref[uid][ci]:
+                    proposal = user_ci_pref[uid][ci].most_common(1)[0][0]
                 else:
-                    proposal = cc
+                    proposal = ci
             if proposal == cc:
                 correct += 1
 
         proposals[tid] = proposal
         pairs.add((ci, cc))
         mem[key] = cc
+        user_ci_pref[uid][ci][cc] += 1
 
     out = corr[["transaction_id"]].copy()
     out["categorie_proposee"] = out["transaction_id"].astype(str).str.strip().map(proposals)
