@@ -3,7 +3,7 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = "postgresql+psycopg://kalpe:kalpe@localhost:5432/kalpe"
+    DATABASE_URL: str = "sqlite:///./kalpe_dev.db"
     SECRET_KEY: str = "kalpe-dev-secret-change-me"
     DEBUG: bool = True
 
@@ -12,7 +12,9 @@ class Settings(BaseSettings):
         extra = "ignore"
 
 settings = Settings()
-engine = create_engine(settings.DATABASE_URL, future=True, pool_pre_ping=True)
+
+connect_args = {"check_same_thread": False} if settings.DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(settings.DATABASE_URL, future=True, pool_pre_ping=True, connect_args=connect_args)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 class Base(DeclarativeBase):

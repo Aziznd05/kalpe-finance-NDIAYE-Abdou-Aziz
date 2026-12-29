@@ -82,7 +82,7 @@ def build_features(df: pd.DataFrame, users_df: pd.DataFrame | None = None) -> pd
     dt = pd.to_datetime(d["date_heure"], errors="coerce")
     d["jour"] = dt.dt.day.fillna(15).astype(int)
     d["mois"] = dt.dt.month.fillna(6).astype(int)
-    d["jour_semaine"] = dt.dt.dayofweek.fillna(0).astype(int)
+    d["jour_semaine"] = dt.dt.day_of_week.fillna(0).astype(int)
     d["heure"] = dt.dt.hour.fillna(12).astype(int)
     d["debut_mois"] = (d["jour"] <= 5).astype(int)
     d["fin_mois"] = (d["jour"] >= 25).astype(int)
@@ -100,3 +100,4 @@ def build_features(df: pd.DataFrame, users_df: pd.DataFrame | None = None) -> pd
     d["ratio_revenu"] = (d["montant_num"] / (d["revenu"].abs() + 1)).clip(upper=50)
     d["log_revenu"] = np.log1p(d["revenu"].clip(lower=0))
     return d
+
