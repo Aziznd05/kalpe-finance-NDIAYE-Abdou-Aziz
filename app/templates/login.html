@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Kalpe Finance - Connexion</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 60px auto; padding: 16px; }
+    input, button { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+    .err { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>Kalpe Finance</h1>
+  <h2>{% if register %}Inscription{% else %}Connexion{% endif %}</h2>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post" action="{% if register %}/register{% else %}/login{% endif %}">
+    {% if register %}
+    <label>Identifiant utilisateur (ex: U0601)</label>
+    <input name="user_id" required>
+    {% endif %}
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Mot de passe</label>
+    <input type="password" name="password" required>
+    <button type="submit">{% if register %}Creer le compte{% else %}Se connecter{% endif %}</button>
+  </form>
+  <p>
+    {% if register %}
+      <a href="/login">Deja un compte ? Se connecter</a>
+    {% else %}
+      <a href="/register">Pas de compte ? S'inscrire</a>
+    {% endif %}
+  </p>
+</body>
+</html>

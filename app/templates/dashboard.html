@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Kalpe Finance - Tableau de bord</title>
+  <style>
+    body { font-family: sans-serif; max-width: 1100px; margin: 24px auto; padding: 16px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    .alert { background: #ffe5e5; padding: 8px 12px; border: 1px solid #c00; margin: 8px 0; }
+    .grid { display: flex; gap: 24px; flex-wrap: wrap; }
+    .card { flex: 1; min-width: 320px; }
+  </style>
+</head>
+<body>
+  <h1>Kalpe Finance</h1>
+  <p>Utilisateur connecte : <strong>{{ user.id }}</strong> ({{ user.email }}) | <a href="/logout">Se deconnecter</a></p>
+
+  <h2>Importer un releve</h2>
+  <form id="importForm">
+    <select id="kind">
+      <option value="wave">Wave</option>
+      <option value="om">Orange Money</option>
+      <option value="banque">Banque</option>
+    </select>
+    <input type="file" id="file" accept=".csv" required>
+    <button type="submit">Importer</button>
+  </form>
+  <pre id="importResult"></pre>
+
+  <h2>Filtre periode</h2>
+  <form method="get" action="/dashboard">
+    <label>Debut <input type="date" name="start" value="{{ start }}"></label>
+    <label>Fin <input type="date" name="end" value="{{ end }}"></label>
+    <button type="submit">Filtrer</button>
+  </form>
+
+  {% if alerts %}
+  <h2>Alertes plafonds depasses</h2>
+  {% for a in alerts %}
+    <div class="alert">Categorie {{ a.categorie }} : depense {{ a.depense }} FCFA > plafond {{ a.plafond }} FCFA</div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="grid">
+    <div class="card">
+      <h2>Depenses par categorie</h2>
+      <table>
+        <tr><th>Categorie</th><th>Montant (FCFA)</th></tr>
+        {% for c, v in by_cat %}
+        <tr><td>{{ c }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div class="card">
+      <h2>Depenses par mois</h2>
+      <table>
+        <tr><th>Mois</th><th>Montant (FCFA)</th></tr>
+        {% for m, v in by_month %}
+        <tr><td>{{ m }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <h2>Prevision juillet 2026</h2>
+  {% if forecast_rows %}
+  <table>
+    <tr><th>Categorie</th><th>Montant prevu (FCFA)</th></tr>
+    {% for r in forecast_rows %}
+    <tr><td>{{ r.categorie }}</td><td>{{ r.montant_prevu }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Aucune prevision disponible pour cet utilisateur.</p>
+  {% endif %}
+
+  <h2>Transactions recentes</h2>
+  <table>
+    <tr><th>ID</th><th>Date</th><th>Source</th><th>Libelle</th><th>Montant</th><th>Sens</th><th>Categorie</th><th>Confiance</th><th>Corriger</th></tr>
+    {% for t in txs %}
+    <tr>
+      <td>{{ t.transaction_id }}</td>
+      <td>{{ t.date_heure.strftime('%Y-%m-%d %H:%M') if t.date_heure else '' }}</td>
+      <td>{{ t.source }}</td>
+      <td>{{ t.libelle }}</td>
+      <td>{{ t.montant_fcfa }}</td>
+      <td>{{ t.sens }}</td>
+      <td>{{ t.categorie }}</td>
+      <td>{{ t.confidence }}</td>
+      <td>
+        <form method="post" action="/transactions/{{ t.transaction_id }}/correction" style="display:flex;gap:4px;">
+          <select name="categorie">
+            {% for c in categories %}
+            <option value="{{ c }}" {% if c == t.categorie %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">OK</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <script>
+    document.getElementById("importForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const kind = document.getElementById("kind").value;
+      const fileInput = document.getElementById("file");
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      const res = await fetch("/import/" + kind, { method: "POST", body: fd });
+      const data = await res.json();
+      document.getElementById("importResult").textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
