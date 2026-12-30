@@ -19,6 +19,7 @@ PRED_DIR = ROOT / "predictions"
 DATA_DIR = ROOT / "data"
 CONFIG_DIR = ROOT / "config"
 
+
 def load_reference_categories(db: Session):
     if db.query(Category).count() == 0:
         cats_path = CONFIG_DIR / "categories.csv"
@@ -30,6 +31,7 @@ def load_reference_categories(db: Session):
                 db.add(Category(code=str(r["code"]), libelle=str(r["libelle"]), type=str(r["type"])))
             db.commit()
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
@@ -40,23 +42,28 @@ async def lifespan(app: FastAPI):
         db.close()
     yield
 
+
 app = FastAPI(title="Kalpe Finance", lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 templates = Jinja2Templates(directory=str(ROOT / "app" / "templates"))
+
 
 @app.get("/", response_class=HTMLResponse)
 def root(request: Request, db: Session = Depends(get_db)):
     u = current_user_optional(request, db)
     return RedirectResponse("/dashboard" if u else "/login", status_code=302)
 
+
 # ---------- EF1 : Auth ----------
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
     return templates.TemplateResponse(request, "login.html", {"register": False})
 
+
 @app.get("/register", response_class=HTMLResponse)
 def register_page(request: Request):
     return templates.TemplateResponse(request, "login.html", {"register": True})
+
 
 @app.post("/login")
 def login(request: Request, email: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
@@ -67,6 +74,7 @@ def login(request: Request, email: str = Form(...), password: str = Form(...), d
         )
     request.session["user_id"] = u.id
     return RedirectResponse("/dashboard", status_code=302)
+
 
 @app.post("/register")
 def register(request: Request, user_id: str = Form(...), email: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
@@ -85,10 +93,12 @@ def register(request: Request, user_id: str = Form(...), email: str = Form(...),
     request.session["user_id"] = uid
     return RedirectResponse("/dashboard", status_code=302)
 
+
 @app.get("/logout")
 def logout(request: Request):
     request.session.clear()
     return RedirectResponse("/login", status_code=302)
+
 
 # ---------- EF2 : Cloisonnement ----------
 @app.get("/api/transactions/{transaction_id}")
@@ -111,6 +121,7 @@ def api_get_transaction(transaction_id: str, request: Request, db: Session = Dep
         "confidence": tx.confidence,
     }
 
+
 # ---------- EF3 / EF4 / EF5 : Import ----------
 def _load_user_memory(db: Session, user_id: str) -> dict[str, str]:
     rows = db.query(Correction).filter(Correction.user_id == user_id).order_by(Correction.date_correction).all()
@@ -118,6 +129,7 @@ def _load_user_memory(db: Session, user_id: str) -> dict[str, str]:
     for c in rows:
         mem[norm_key(c.libelle)] = c.categorie_corrigee
     return mem
+
 
 @app.post("/import/{kind}")
 async def import_file(kind: str, request: Request, file: UploadFile = File(...), db: Session = Depends(get_db)):
@@ -172,6 +184,7 @@ async def import_file(kind: str, request: Request, file: UploadFile = File(...),
         "rejets": rej[:50],
     })
 
+
 # ---------- EF6 : Correction apprise ----------
 @app.post("/transactions/{transaction_id}/correction")
 def correct_transaction(transaction_id: str, request: Request, categorie: str = Form(...), db: Session = Depends(get_db)):
@@ -197,6 +210,7 @@ def correct_transaction(transaction_id: str, request: Request, categorie: str = 
     db.commit()
     return {"ok": True, "transaction_id": tx.transaction_id, "categorie": tx.categorie}
 
+
 # ---------- EF7 / EF8 : Dashboard + previsions + alertes ----------
 @app.get("/dashboard", response_class=HTMLResponse)
 def dashboard(
@@ -215,12 +229,17 @@ def dashboard(
 
     tot_by_cat: dict[str, int] = {}
     tot_by_month: dict[str, int] = {}
+    total_debit = 0
+    total_credit = 0
     for t in txs:
         if t.sens == "debit":
             c = t.categorie or "AUTRE"
             tot_by_cat[c] = tot_by_cat.get(c, 0) + int(t.montant_fcfa)
+            total_debit += int(t.montant_fcfa)
             mk = t.date_heure.strftime("%Y-%m") if t.date_heure else "unknown"
             tot_by_month[mk] = tot_by_month.get(mk, 0) + int(t.montant_fcfa)
+        else:
+            total_credit += int(t.montant_fcfa)
 
     budgets = {}
     bpath = DATA_DIR / "budgets.csv"
@@ -230,17 +249,24 @@ def dashboard(
         for _, r in bdf.iterrows():
             budgets[str(r["categorie"]).upper()] = int(r["plafond_mensuel_fcfa"])
 
+    budget_rows = []
     alerts = []
-    for cat, spent in tot_by_cat.items():
-        if cat in budgets and spent > budgets[cat]:
-            alerts.append({"categorie": cat, "depense": spent, "plafond": budgets[cat]})
+    for cat, plafond in sorted(budgets.items()):
+        spent = tot_by_cat.get(cat, 0)
+        pct = round(100 * spent / plafond, 1) if plafond else 0
+        budget_rows.append({"categorie": cat, "depense": spent, "plafond": plafond, "pct": pct})
+        if spent > plafond:
+            alerts.append({"categorie": cat, "depense": spent, "plafond": plafond, "depassement": spent - plafond})
+    budget_rows.sort(key=lambda x: -x["pct"])
 
     forecast_rows = []
+    forecast_total = 0
     fpath = PRED_DIR / "budget_juillet_2026.csv"
     if fpath.exists():
         fdf = pd.read_csv(fpath)
         fdf = fdf[fdf["user_id"].astype(str).str.upper() == u.id]
-        forecast_rows = fdf.to_dict(orient="records")
+        forecast_rows = fdf.sort_values("montant_prevu", ascending=False).to_dict(orient="records")
+        forecast_total = int(sum(r["montant_prevu"] for r in forecast_rows))
 
     categories = [c.code for c in db.query(Category).order_by(Category.code).all()]
     return templates.TemplateResponse(request, "dashboard.html", {
@@ -248,9 +274,16 @@ def dashboard(
         "txs": txs[:300],
         "by_cat": sorted(tot_by_cat.items(), key=lambda x: -x[1]),
         "by_month": sorted(tot_by_month.items()),
+        "total_debit": total_debit,
+        "total_credit": total_credit,
+        "solde": total_credit - total_debit,
+        "nb_tx": len(txs),
         "budgets": budgets,
+        "budget_rows": budget_rows,
+        "budget_total": sum(budgets.values()),
         "alerts": alerts,
         "forecast_rows": forecast_rows,
+        "forecast_total": forecast_total,
         "categories": categories,
         "start": start or "",
         "end": end or "",

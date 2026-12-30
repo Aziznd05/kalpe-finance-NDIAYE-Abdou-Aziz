@@ -2,34 +2,105 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kalpe Finance - Connexion</title>
   <style>
-    body { font-family: sans-serif; max-width: 420px; margin: 60px auto; padding: 16px; }
-    input, button { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
-    .err { color: #b00; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #0d3b66 55%, #0d9488 100%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .shell {
+      width: 100%; max-width: 920px; display: grid; grid-template-columns: 1.05fr 1fr;
+      background: #ffffff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    }
+    .brand {
+      background: linear-gradient(160deg, #0f172a, #0d3b66);
+      color: #fff; padding: 44px 36px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .brand h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.5px; }
+    .brand p { color: #cbd5e1; line-height: 1.5; margin: 0; }
+    .brand ul { padding-left: 18px; color: #e2e8f0; font-size: 14px; line-height: 1.8; margin: 22px 0 0; }
+    .tag { display: inline-block; font-size: 12px; background: rgba(16,185,129,.18); color: #6ee7b7; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .form-side { padding: 40px 36px; }
+    .form-side h2 { margin: 0 0 6px; color: #0f172a; font-size: 22px; }
+    .muted { color: #64748b; font-size: 14px; margin: 0 0 22px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin: 14px 0 6px; }
+    input {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px;
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,.15); }
+    button {
+      width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 10px; cursor: pointer;
+      background: #0d9488; color: #fff; font-weight: 700; font-size: 15px;
+    }
+    button:hover { background: #0f766e; }
+    .error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
+    .hint { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-top: 18px; line-height: 1.5; }
+    .switch { margin-top: 18px; font-size: 14px; color: #475569; text-align: center; }
+    .switch a { color: #0d9488; font-weight: 600; text-decoration: none; }
+    @media (max-width: 760px) {
+      .shell { grid-template-columns: 1fr; }
+      .brand { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Kalpe Finance</h1>
-  <h2>{% if register %}Inscription{% else %}Connexion{% endif %}</h2>
-  {% if error %}<p class="err">{{ error }}</p>{% endif %}
-  <form method="post" action="{% if register %}/register{% else %}/login{% endif %}">
-    {% if register %}
-    <label>Identifiant utilisateur (ex: U0601)</label>
-    <input name="user_id" required>
-    {% endif %}
-    <label>Email</label>
-    <input type="email" name="email" required>
-    <label>Mot de passe</label>
-    <input type="password" name="password" required>
-    <button type="submit">{% if register %}Creer le compte{% else %}Se connecter{% endif %}</button>
-  </form>
-  <p>
-    {% if register %}
-      <a href="/login">Deja un compte ? Se connecter</a>
-    {% else %}
-      <a href="/register">Pas de compte ? S'inscrire</a>
-    {% endif %}
-  </p>
+  <div class="shell">
+    <div class="brand">
+      <div>
+        <span class="tag">Analyse budgetaire multi-utilisateurs</span>
+        <h1>Kalpe Finance</h1>
+        <p>Importez vos releves Wave, Orange Money et banque. L'application classe vos operations, apprend vos corrections et anticipe votre budget du mois prochain.</p>
+        <ul>
+          <li>Cloisonnement strict des donnees par utilisateur</li>
+          <li>Import sans doublon (Wave T1 + mars-juin)</li>
+          <li>Categorisation automatique + score de confiance</li>
+          <li>Correction apprise prioritaire sur le modele</li>
+          <li>Prevision budget juillet 2026 et alertes de plafond</li>
+        </ul>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin-top:24px;">Donnees synthetiques - FCFA</p>
+    </div>
+
+    <div class="form-side">
+      <h2>{% if register %}Creer un compte{% else %}Connexion{% endif %}</h2>
+      <p class="muted">{% if register %}Choisissez un identifiant utilisateur (ex. U0601).{% else %}Accedez a votre tableau de bord.{% endif %}</p>
+
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+      <form method="post" action="{% if register %}/register{% else %}/login{% endif %}">
+        {% if register %}
+        <label for="user_id">Identifiant utilisateur</label>
+        <input id="user_id" name="user_id" placeholder="U0601" required autocomplete="username">
+        {% endif %}
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="vous@exemple.com" required autocomplete="email">
+
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" name="password" placeholder="Votre mot de passe" required autocomplete="{% if register %}new-password{% else %}current-password{% endif %}">
+
+        <button type="submit">{% if register %}Creer le compte{% else %}Se connecter{% endif %}</button>
+      </form>
+
+      {% if not register %}
+      <div class="hint">
+        <strong>Compte de demonstration :</strong> creez d'abord un compte sur la page Inscription avec l'identifiant <code>U0601</code>, un email et un mot de passe de votre choix.
+      </div>
+      {% endif %}
+
+      <div class="switch">
+        {% if register %}
+          Deja un compte ? <a href="/login">Se connecter</a>
+        {% else %}
+          Pas encore de compte ? <a href="/register">S'inscrire</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </body>
 </html>
