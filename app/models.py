@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+﻿from datetime import datetime, timezone
 from sqlalchemy import String, Integer, DateTime, Float, ForeignKey, UniqueConstraint, Index
 from sqlalchemy.orm import Mapped, mapped_column
 from .database import Base
@@ -15,7 +15,7 @@ class User(Base):
     revenu_mensuel: Mapped[int | None] = mapped_column(Integer, nullable=True)
     logement: Mapped[str | None] = mapped_column(String(50), nullable=True)
     date_inscription: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 class Category(Base):
     __tablename__ = "categories"
@@ -46,7 +46,7 @@ class Correction(Base):
     libelle: Mapped[str] = mapped_column(String(255))
     categorie_initiale: Mapped[str] = mapped_column(String(20))
     categorie_corrigee: Mapped[str] = mapped_column(String(20))
-    date_correction: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    date_correction: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
     __table_args__ = (Index("ix_corr_user_date", "user_id", "date_correction"),)
 
 class Budget(Base):
@@ -56,3 +56,4 @@ class Budget(Base):
     categorie: Mapped[str] = mapped_column(ForeignKey("categories.code"), index=True)
     plafond_mensuel_fcfa: Mapped[int] = mapped_column(Integer)
     __table_args__ = (UniqueConstraint("user_id", "categorie", name="uq_budget_user_cat"),)
+

@@ -1,4 +1,5 @@
-﻿from datetime import datetime
+﻿from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, Request, Form, UploadFile, File, Depends, HTTPException
@@ -16,29 +17,32 @@ from .services.categorizer import predict_rows, norm_key
 ROOT = Path(__file__).resolve().parent.parent
 PRED_DIR = ROOT / "predictions"
 DATA_DIR = ROOT / "data"
+CONFIG_DIR = ROOT / "config"
 
-app = FastAPI(title="Kalpe Finance")
-app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
-templates = Jinja2Templates(directory=str(ROOT / "app" / "templates"))
-
-Base.metadata.create_all(bind=engine)
-
-def seed_reference_data(db: Session):
+def load_reference_categories(db: Session):
     if db.query(Category).count() == 0:
-        cats_path = DATA_DIR / "categories.csv"
+        cats_path = CONFIG_DIR / "categories.csv"
+        if not cats_path.exists():
+            cats_path = DATA_DIR / "categories.csv"
         if cats_path.exists():
             df = pd.read_csv(cats_path)
             for _, r in df.iterrows():
                 db.add(Category(code=str(r["code"]), libelle=str(r["libelle"]), type=str(r["type"])))
             db.commit()
 
-@app.on_event("startup")
-def on_startup():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
     db = next(get_db())
     try:
-        seed_reference_data(db)
+        load_reference_categories(db)
     finally:
         db.close()
+    yield
+
+app = FastAPI(title="Kalpe Finance", lifespan=lifespan)
+app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
+templates = Jinja2Templates(directory=str(ROOT / "app" / "templates"))
 
 @app.get("/", response_class=HTMLResponse)
 def root(request: Request, db: Session = Depends(get_db)):
@@ -188,7 +192,7 @@ def correct_transaction(transaction_id: str, request: Request, categorie: str = 
         libelle=tx.libelle,
         categorie_initiale=ancienne_cat,
         categorie_corrigee=nouvelle_cat,
-        date_correction=datetime.utcnow(),
+        date_correction=datetime.now(timezone.utc),
     ))
     db.commit()
     return {"ok": True, "transaction_id": tx.transaction_id, "categorie": tx.categorie}
