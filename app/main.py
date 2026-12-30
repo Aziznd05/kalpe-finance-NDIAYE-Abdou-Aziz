@@ -54,7 +54,6 @@ def root(request: Request, db: Session = Depends(get_db)):
     return RedirectResponse("/dashboard" if u else "/login", status_code=302)
 
 
-# ---------- EF1 : Auth ----------
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
     return templates.TemplateResponse(request, "login.html", {"register": False})
@@ -100,7 +99,6 @@ def logout(request: Request):
     return RedirectResponse("/login", status_code=302)
 
 
-# ---------- EF2 : Cloisonnement ----------
 @app.get("/api/transactions/{transaction_id}")
 def api_get_transaction(transaction_id: str, request: Request, db: Session = Depends(get_db)):
     u = require_user(request, db)
@@ -122,7 +120,6 @@ def api_get_transaction(transaction_id: str, request: Request, db: Session = Dep
     }
 
 
-# ---------- EF3 / EF4 / EF5 : Import ----------
 def _load_user_memory(db: Session, user_id: str) -> dict[str, str]:
     rows = db.query(Correction).filter(Correction.user_id == user_id).order_by(Correction.date_correction).all()
     mem = {}
@@ -185,7 +182,6 @@ async def import_file(kind: str, request: Request, file: UploadFile = File(...),
     })
 
 
-# ---------- EF6 : Correction apprise ----------
 @app.post("/transactions/{transaction_id}/correction")
 def correct_transaction(transaction_id: str, request: Request, categorie: str = Form(...), db: Session = Depends(get_db)):
     u = require_user(request, db)
@@ -211,7 +207,6 @@ def correct_transaction(transaction_id: str, request: Request, categorie: str = 
     return {"ok": True, "transaction_id": tx.transaction_id, "categorie": tx.categorie}
 
 
-# ---------- EF7 / EF8 : Dashboard + previsions + alertes ----------
 @app.get("/dashboard", response_class=HTMLResponse)
 def dashboard(
     request: Request,
@@ -241,6 +236,7 @@ def dashboard(
         else:
             total_credit += int(t.montant_fcfa)
 
+    # 1) Plafonds depuis data/budgets.csv (utilisateurs train)
     budgets = {}
     bpath = DATA_DIR / "budgets.csv"
     if bpath.exists():
@@ -248,6 +244,14 @@ def dashboard(
         bdf = bdf[bdf["user_id"].astype(str).str.upper() == u.id]
         for _, r in bdf.iterrows():
             budgets[str(r["categorie"]).upper()] = int(r["plafond_mensuel_fcfa"])
+
+    # 2) Secours pour les utilisateurs de demonstration (U0601 a U0610 non presents dans budgets.csv)
+    if not budgets:
+        budgets = {
+            "ALIM": 35000, "RESTO": 10000, "TRANSP": 15000, "LOGEM": 85000,
+            "FACTURE": 15000, "TELECOM": 8000, "SANTE": 5000, "EDUC": 5000,
+            "LOISIR": 5000, "HABILL": 8000, "FAMILLE": 20000, "FRAIS": 2000,
+        }
 
     budget_rows = []
     alerts = []
@@ -259,6 +263,7 @@ def dashboard(
             alerts.append({"categorie": cat, "depense": spent, "plafond": plafond, "depassement": spent - plafond})
     budget_rows.sort(key=lambda x: -x["pct"])
 
+    # 3) Prevision depuis predictions/budget_juillet_2026.csv (utilisateurs train U0001 a U0520)
     forecast_rows = []
     forecast_total = 0
     fpath = PRED_DIR / "budget_juillet_2026.csv"
@@ -266,6 +271,15 @@ def dashboard(
         fdf = pd.read_csv(fpath)
         fdf = fdf[fdf["user_id"].astype(str).str.upper() == u.id]
         forecast_rows = fdf.sort_values("montant_prevu", ascending=False).to_dict(orient="records")
+        forecast_total = int(sum(r["montant_prevu"] for r in forecast_rows))
+
+    # 4) Secours pour les utilisateurs demo : moyenne mensuelle a partir des transactions importees
+    if not forecast_rows and tot_by_cat:
+        nb_months = max(1, len(tot_by_month))
+        forecast_rows = [
+            {"categorie": c, "montant_prevu": int(round(v / nb_months))}
+            for c, v in sorted(tot_by_cat.items(), key=lambda x: -x[1])
+        ]
         forecast_total = int(sum(r["montant_prevu"] for r in forecast_rows))
 
     categories = [c.code for c in db.query(Category).order_by(Category.code).all()]
