@@ -1,0 +1,16 @@
+code,libelle,type
+ALIM,Alimentation,depense
+RESTO,Restauration,depense
+TRANSP,Transport,depense
+LOGEM,Logement,depense
+FACTURE,Eau et électricité,depense
+TELECOM,Téléphone et internet,depense
+SANTE,Santé,depense
+EDUC,Éducation et formation,depense
+LOISIR,Loisirs et abonnements,depense
+HABILL,Habillement et beauté,depense
+FAMILLE,Famille et cérémonies,depense
+FRAIS,Frais financiers,depense
+EPARGNE,Épargne et tontine,neutre
+RETRAIT,Retrait d'espèces,neutre
+REVENU,Revenus,revenu
