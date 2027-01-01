@@ -23,18 +23,12 @@
     .user-pill { background: rgba(255,255,255,.12); padding: 6px 12px; border-radius: 999px; }
     .logout { color: #fca5a5; text-decoration: none; font-weight: 600; }
     .logout:hover { text-decoration: underline; }
-
     nav.tabs { background: #fff; border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab-btn {
-      border: 0; background: transparent; padding: 14px 14px; font-size: 14px; font-weight: 600;
-      color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent;
-    }
+    .tab-btn { border: 0; background: transparent; padding: 14px 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
     .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
-
     main { max-width: 1280px; margin: 22px auto 60px; padding: 0 20px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
     .grid-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -43,66 +37,51 @@
     .kpi.ok .value { color: var(--ok); }
     .kpi.warn .value { color: var(--warn); }
     .kpi.danger .value { color: var(--danger); }
-
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .card h2 { margin: 0 0 12px; font-size: 16px; }
     .muted { color: var(--muted); font-size: 13px; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .chart-wrap { position: relative; height: 280px; }
-
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
     tr:hover td { background: #f8fafc; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-warn { background: #fef3c7; color: #92400e; }
     .badge-danger { background: #fee2e2; color: #991b1b; }
     .badge-neutral { background: #e2e8f0; color: #334155; }
 
-    .alert-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
-    .alert-box strong { display: block; margin-bottom: 4px; }
+    .alert-banner { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
+    .alert-banner summary { cursor: pointer; font-weight: 700; }
+    .alert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 10px; }
+    .alert-chip { background: #fff; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #7f1d1d; }
 
     .import-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .import-card { border: 1px dashed #94a3b8; border-radius: 12px; padding: 16px; background: #f8fafc; }
     .import-card h3 { margin: 0 0 6px; font-size: 15px; }
     .import-card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
     .import-card input[type=file] { width: 100%; font-size: 12px; margin-bottom: 10px; }
-    .btn {
-      border: 0; background: var(--primary); color: #fff; padding: 9px 14px; border-radius: 9px;
-      font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    .btn { border: 0; background: var(--primary); color: #fff; padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .btn:hover { background: var(--primary-dark); }
-    .btn:disabled { opacity: .6; cursor: not-allowed; }
-
     .result-box { margin-top: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px; font-size: 13px; display: none; }
     .result-box.error { background: #fef2f2; border-color: #fecaca; }
     .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .result-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .result-item .k { font-size: 11px; color: var(--muted); }
     .result-item .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
-
     .toolbar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
     .toolbar label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
     .toolbar input[type=date] { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
     .select-cat { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; background: #fff; }
     .btn-small { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-
-    .toast {
-      position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff;
-      padding: 12px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      opacity: 0; transform: translateY(8px); transition: all .2s; z-index: 99; max-width: 420px;
-    }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; transform: translateY(8px); transition: all .2s; z-index: 99; max-width: 420px; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
     .progress { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; min-width: 80px; }
     .progress > span { display: block; height: 100%; background: var(--primary); }
     .progress.warn > span { background: var(--warn); }
     .progress.danger > span { background: var(--danger); }
-
     @media (max-width: 980px) {
       .grid-kpi { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .import-grid { grid-template-columns: 1fr; }
@@ -111,7 +90,6 @@
   </style>
 </head>
 <body>
-
 <header>
   <div class="logo">Kalpe <span>Finance</span></div>
   <div class="top-right">
@@ -130,15 +108,18 @@
 
 <main>
   {% if alerts %}
-  <div class="alert-box">
-    <strong>Alertes de plafond depasse ({{ alerts|length }})</strong>
-    {% for a in alerts %}
-      <div>Categorie <strong>{{ a.categorie }}</strong> : depense {{ "{:,}".format(a.depense).replace(",", " ") }} FCFA > plafond {{ "{:,}".format(a.plafond).replace(",", " ") }} FCFA (depassement {{ "{:,}".format(a.depassement).replace(",", " ") }} FCFA)</div>
-    {% endfor %}
-  </div>
+  <details class="alert-banner">
+    <summary>Alertes de plafond depasse ({{ alerts|length }}) - base sur la moyenne mensuelle sur {{ nb_months }} mois</summary>
+    <div class="alert-grid">
+      {% for a in alerts %}
+      <div class="alert-chip">
+        <strong>{{ a.categorie }}</strong> : {{ "{:,}".format(a.depense).replace(",", " ") }} FCFA / mois > plafond {{ "{:,}".format(a.plafond).replace(",", " ") }} FCFA (depassement {{ "{:,}".format(a.depassement).replace(",", " ") }} FCFA)
+      </div>
+      {% endfor %}
+    </div>
+  </details>
   {% endif %}
 
-  <!-- ONGLET VUE D'ENSEMBLE -->
   <section id="tab-overview" class="tab-panel active">
     <div class="grid-kpi">
       <div class="kpi">
@@ -211,10 +192,10 @@
     </div>
 
     <div class="card">
-      <h2>Suivi des plafonds par categorie</h2>
+      <h2>Suivi des plafonds par categorie (moyenne mensuelle sur {{ nb_months }} mois)</h2>
       {% if budget_rows %}
       <table>
-        <tr><th>Categorie</th><th class="num">Depense</th><th class="num">Plafond</th><th>Consommation</th><th class="num">%</th></tr>
+        <tr><th>Categorie</th><th class="num">Depense / mois</th><th class="num">Plafond mensuel</th><th>Consommation</th><th class="num">%</th></tr>
         {% for b in budget_rows %}
         <tr>
           <td>{{ b.categorie }}</td>
@@ -237,12 +218,10 @@
     </div>
   </section>
 
-  <!-- ONGLET IMPORT -->
   <section id="tab-import" class="tab-panel">
     <div class="card">
       <h2>Importer un releve</h2>
-      <p class="muted">Selectionnez un fichier CSV depuis data/exports_bruts/ (ex. U0601_wave_2026T1.csv, puis U0601_wave_mars_juin.csv). Les doublons de mars sont retires automatiquement.</p>
-
+      <p class="muted">Selectionnez un fichier CSV depuis data/exports_bruts/ (ex. U0602_wave_2026T1.csv, puis U0602_wave_mars_juin.csv). Les doublons de mars sont retires automatiquement.</p>
       <div class="import-grid">
         <div class="import-card">
           <h3>Wave</h3>
@@ -263,16 +242,14 @@
           <button class="btn" onclick="uploadFile('banque','file-banque')">Importer Banque</button>
         </div>
       </div>
-
       <div id="importResult" class="result-box"></div>
     </div>
   </section>
 
-  <!-- ONGLET PREVISION -->
   <section id="tab-forecast" class="tab-panel">
     <div class="card">
       <h2>Prevision du budget juillet 2026</h2>
-      <p class="muted">Previsions par categorie de depense pour l'utilisateur {{ user.id }} (issues de predictions/budget_juillet_2026.csv).</p>
+      <p class="muted">Previsions par categorie de depense pour l'utilisateur {{ user.id }} (issues de predictions/budget_juillet_2026.csv, ou moyenne mensuelle pour les utilisateurs de demonstration).</p>
       {% if forecast_rows %}
       <div class="grid-kpi" style="grid-template-columns: repeat(2, 1fr);">
         <div class="kpi">
@@ -281,14 +258,12 @@
           <div class="sub">{{ forecast_rows|length }} categories de depense</div>
         </div>
         <div class="kpi">
-          <div class="label">Plafond mensuel total (data/budgets.csv)</div>
+          <div class="label">Plafond mensuel total</div>
           <div class="value">{{ "{:,}".format(budget_total).replace(",", " ") }} FCFA</div>
           <div class="sub">Reference alertes</div>
         </div>
       </div>
-
       <div class="chart-wrap" style="height:300px;"><canvas id="forecastChart"></canvas></div>
-
       <table style="margin-top:14px;">
         <tr><th>Categorie</th><th class="num">Montant prevu (FCFA)</th></tr>
         {% for r in forecast_rows %}
@@ -296,22 +271,17 @@
         {% endfor %}
       </table>
       {% else %}
-      <p class="muted">Aucune prevision disponible pour cet utilisateur. Verifiez predictions/budget_juillet_2026.csv (les utilisateurs prevoient sont ceux du train, U0001 a U0520).</p>
+      <p class="muted">Aucune prevision disponible pour cet utilisateur. Importez d'abord un releve.</p>
       {% endif %}
     </div>
   </section>
 
-  <!-- ONGLET TRANSACTIONS & CORRECTIONS -->
   <section id="tab-transactions" class="tab-panel">
     <div class="card">
       <h2>Transactions recentes et corrections apprises</h2>
       <p class="muted">Corrigez la categorie d'un commerce : la correction est memorisee pour cet utilisateur uniquement et s'applique aux operations suivantes chez ce meme commerce sans attendre un reentrainement.</p>
-
       <table>
-        <tr>
-          <th>ID</th><th>Date</th><th>Source</th><th>Libelle</th>
-          <th class="num">Montant</th><th>Sens</th><th>Categorie</th><th>Confiance</th><th>Corriger</th>
-        </tr>
+        <tr><th>ID</th><th>Date</th><th>Source</th><th>Libelle</th><th class="num">Montant</th><th>Sens</th><th>Categorie</th><th>Confiance</th><th>Corriger</th></tr>
         {% for t in txs %}
         <tr id="row-{{ t.transaction_id }}">
           <td style="font-size:12px;color:#64748b;">{{ t.transaction_id }}</td>
@@ -319,15 +289,11 @@
           <td>{{ t.source }}</td>
           <td>{{ t.libelle }}</td>
           <td class="num">{{ "{:,}".format(t.montant_fcfa).replace(",", " ") }}</td>
-          <td>
-            <span class="badge {% if t.sens == 'debit' %}badge-neutral{% else %}badge-ok{% endif %}">{{ t.sens }}</span>
-          </td>
+          <td><span class="badge {% if t.sens == 'debit' %}badge-neutral{% else %}badge-ok{% endif %}">{{ t.sens }}</span></td>
           <td id="cat-{{ t.transaction_id }}"><strong>{{ t.categorie }}</strong></td>
           <td>
             {% set conf = t.confidence if t.confidence is not none else 0 %}
-            <span class="badge {% if conf >= 0.85 %}badge-ok{% elif conf >= 0.5 %}badge-warn{% else %}badge-danger{% endif %}">
-              {{ "%.2f"|format(conf) }}
-            </span>
+            <span class="badge {% if conf >= 0.85 %}badge-ok{% elif conf >= 0.5 %}badge-warn{% else %}badge-danger{% endif %}">{{ "%.2f"|format(conf) }}</span>
           </td>
           <td>
             <form class="correction-form" data-tid="{{ t.transaction_id }}" style="display:flex; gap:6px; align-items:center;">
@@ -342,17 +308,13 @@
         </tr>
         {% endfor %}
       </table>
-      {% if not txs %}
-      <p class="muted">Aucune transaction. Importez d'abord un releve dans l'onglet Importer.</p>
-      {% endif %}
+      {% if not txs %}<p class="muted">Aucune transaction. Importez d'abord un releve dans l'onglet Importer.</p>{% endif %}
     </div>
   </section>
 </main>
 
 <div id="toast" class="toast"></div>
-
 <script>
-  // Onglets
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -361,8 +323,6 @@
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
     });
   });
-
-  // Toast
   function showToast(msg, isError) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -370,61 +330,38 @@
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 3500);
   }
-
-  // Graphiques Chart.js (si disponible)
   const byCat = {{ by_cat | tojson }};
   const byMonth = {{ by_month | tojson }};
   const forecast = {{ forecast_rows | tojson }};
-
-  function fmt(n) { return Number(n).toLocaleString('fr-FR'); }
-
   if (window.Chart) {
     if (byCat.length) {
       new Chart(document.getElementById('catChart'), {
         type: 'doughnut',
-        data: {
-          labels: byCat.map(x => x[0]),
-          datasets: [{ data: byCat.map(x => x[1]), backgroundColor: ['#0d9488','#0f766e','#f59e0b','#3b82f6','#ef4444','#8b5cf6','#ec4899','#14b8a6','#84cc16','#f97316','#6366f1','#64748b'] }]
-        },
+        data: { labels: byCat.map(x => x[0]), datasets: [{ data: byCat.map(x => x[1]), backgroundColor: ['#0d9488','#0f766e','#f59e0b','#3b82f6','#ef4444','#8b5cf6','#ec4899','#14b8a6','#84cc16','#f97316','#6366f1','#64748b'] }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
       });
     }
     if (byMonth.length) {
       new Chart(document.getElementById('monthChart'), {
         type: 'bar',
-        data: {
-          labels: byMonth.map(x => x[0]),
-          datasets: [{ label: 'Depenses (FCFA)', data: byMonth.map(x => x[1]), backgroundColor: '#0d9488', borderRadius: 6 }]
-        },
+        data: { labels: byMonth.map(x => x[0]), datasets: [{ label: 'Depenses (FCFA)', data: byMonth.map(x => x[1]), backgroundColor: '#0d9488', borderRadius: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
     }
     if (forecast.length) {
       new Chart(document.getElementById('forecastChart'), {
         type: 'bar',
-        data: {
-          labels: forecast.map(x => x.categorie),
-          datasets: [{ label: 'Prevision juillet 2026 (FCFA)', data: forecast.map(x => x.montant_prevu), backgroundColor: '#0f766e', borderRadius: 6 }]
-        },
+        data: { labels: forecast.map(x => x.categorie), datasets: [{ label: 'Prevision juillet 2026 (FCFA)', data: forecast.map(x => x.montant_prevu), backgroundColor: '#0f766e', borderRadius: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
     }
   }
-
-  // Import
   async function uploadFile(kind, inputId) {
     const input = document.getElementById(inputId);
     const box = document.getElementById('importResult');
-    if (!input.files || !input.files.length) {
-      showToast('Choisissez un fichier CSV avant d importer.', true);
-      return;
-    }
-    const fd = new FormData();
-    fd.append('file', input.files[0]);
-    box.style.display = 'block';
-    box.classList.remove('error');
-    box.innerHTML = 'Import en cours...';
-
+    if (!input.files || !input.files.length) { showToast('Choisissez un fichier CSV avant d importer.', true); return; }
+    const fd = new FormData(); fd.append('file', input.files[0]);
+    box.style.display = 'block'; box.classList.remove('error'); box.innerHTML = 'Import en cours...';
     try {
       const res = await fetch('/import/' + kind, { method: 'POST', body: fd });
       const data = await res.json();
@@ -437,39 +374,25 @@
           <div class="result-item"><div class="k">Lignes rejetees</div><div class="v">${data.rejected_count}</div></div>
         </div>
         <div class="muted">Les transactions importees sont categorisees automatiquement avec un score de confiance.</div>
-        <button class="btn btn-small" style="margin-top:10px;" onclick="window.location.reload()">Actualiser le tableau de bord</button>
-      `;
+        <button class="btn btn-small" style="margin-top:10px;" onclick="window.location.reload()">Actualiser le tableau de bord</button>`;
       showToast('Import ' + kind + ' termine : ' + data.imported + ' lignes importees.');
     } catch (e) {
-      box.classList.add('error');
-      box.innerHTML = '<strong>Erreur :</strong> ' + e.message;
+      box.classList.add('error'); box.innerHTML = '<strong>Erreur :</strong> ' + e.message;
       showToast('Erreur pendant l import.', true);
     }
   }
-
-  // Correction apprise sans rechargement
   document.querySelectorAll('.correction-form').forEach(form => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const tid = form.dataset.tid;
-      const select = form.querySelector('select[name=categorie]');
-      const fd = new FormData();
-      fd.append('categorie', select.value);
+      const fd = new FormData(); fd.append('categorie', form.querySelector('select[name=categorie]').value);
       try {
         const res = await fetch('/transactions/' + tid + '/correction', { method: 'POST', body: fd });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Erreur correction');
-        const catCell = document.getElementById('cat-' + tid);
-        if (catCell) catCell.innerHTML = '<strong>' + data.categorie + '</strong>';
-        const row = document.getElementById('row-' + tid);
-        if (row) {
-          const badge = row.querySelector('td:nth-child(8) span');
-          if (badge) { badge.className = 'badge badge-ok'; badge.textContent = '1.00'; }
-        }
+        document.getElementById('cat-' + tid).innerHTML = '<strong>' + data.categorie + '</strong>';
         showToast('Correction apprise : les prochaines operations de ce commerce pour cet utilisateur prendront la categorie ' + data.categorie + '.');
-      } catch (err) {
-        showToast('Erreur pendant la correction : ' + err.message, true);
-      }
+      } catch (err) { showToast('Erreur pendant la correction : ' + err.message, true); }
     });
   });
 </script>

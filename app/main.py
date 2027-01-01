@@ -236,7 +236,9 @@ def dashboard(
         else:
             total_credit += int(t.montant_fcfa)
 
-    # 1) Plafonds depuis data/budgets.csv (utilisateurs train)
+    nb_months = max(1, len(tot_by_month))
+    monthly_cat = {c: int(round(v / nb_months)) for c, v in tot_by_cat.items()}
+
     budgets = {}
     bpath = DATA_DIR / "budgets.csv"
     if bpath.exists():
@@ -245,7 +247,6 @@ def dashboard(
         for _, r in bdf.iterrows():
             budgets[str(r["categorie"]).upper()] = int(r["plafond_mensuel_fcfa"])
 
-    # 2) Secours pour les utilisateurs de demonstration (U0601 a U0610 non presents dans budgets.csv)
     if not budgets:
         budgets = {
             "ALIM": 35000, "RESTO": 10000, "TRANSP": 15000, "LOGEM": 85000,
@@ -256,14 +257,18 @@ def dashboard(
     budget_rows = []
     alerts = []
     for cat, plafond in sorted(budgets.items()):
-        spent = tot_by_cat.get(cat, 0)
-        pct = round(100 * spent / plafond, 1) if plafond else 0
-        budget_rows.append({"categorie": cat, "depense": spent, "plafond": plafond, "pct": pct})
-        if spent > plafond:
-            alerts.append({"categorie": cat, "depense": spent, "plafond": plafond, "depassement": spent - plafond})
+        spent_month = monthly_cat.get(cat, 0)
+        pct = round(100 * spent_month / plafond, 1) if plafond else 0
+        budget_rows.append({"categorie": cat, "depense": spent_month, "plafond": plafond, "pct": pct})
+        if spent_month > plafond:
+            alerts.append({
+                "categorie": cat,
+                "depense": spent_month,
+                "plafond": plafond,
+                "depassement": spent_month - plafond,
+            })
     budget_rows.sort(key=lambda x: -x["pct"])
 
-    # 3) Prevision depuis predictions/budget_juillet_2026.csv (utilisateurs train U0001 a U0520)
     forecast_rows = []
     forecast_total = 0
     fpath = PRED_DIR / "budget_juillet_2026.csv"
@@ -273,12 +278,10 @@ def dashboard(
         forecast_rows = fdf.sort_values("montant_prevu", ascending=False).to_dict(orient="records")
         forecast_total = int(sum(r["montant_prevu"] for r in forecast_rows))
 
-    # 4) Secours pour les utilisateurs demo : moyenne mensuelle a partir des transactions importees
-    if not forecast_rows and tot_by_cat:
-        nb_months = max(1, len(tot_by_month))
+    if not forecast_rows and monthly_cat:
         forecast_rows = [
-            {"categorie": c, "montant_prevu": int(round(v / nb_months))}
-            for c, v in sorted(tot_by_cat.items(), key=lambda x: -x[1])
+            {"categorie": c, "montant_prevu": v}
+            for c, v in sorted(monthly_cat.items(), key=lambda x: -x[1])
         ]
         forecast_total = int(sum(r["montant_prevu"] for r in forecast_rows))
 
@@ -292,6 +295,7 @@ def dashboard(
         "total_credit": total_credit,
         "solde": total_credit - total_debit,
         "nb_tx": len(txs),
+        "nb_months": nb_months,
         "budgets": budgets,
         "budget_rows": budget_rows,
         "budget_total": sum(budgets.values()),
